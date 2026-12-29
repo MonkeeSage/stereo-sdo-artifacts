@@ -1,0 +1,3 @@
+record,quadrant,x,y,peak_dn,bg_dn,pixels,outside_max_dn,primary
+192041658,LR,3710,3624,5834.0,0.0,4,69.0,1
+192041652,UR,2348,162,5738.0,8.0,1,21.0,1

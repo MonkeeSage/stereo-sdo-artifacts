@@ -4,8 +4,10 @@
 
 **Version 2 draft** · 2026-12-29 · First version: 2026-11-09
 
-The [PDF](stereo-sdo-artifacts.pdf) is the first version. This draft revises
-the AIA measurements and the interpretation of the trails. The
+[Version 2 PDF](stereo-sdo-artifacts-v2.pdf) · [Original v1 PDF](stereo-sdo-artifacts.pdf)
+
+This draft includes the revised case measurements, an exploratory pilot
+and a feasibility study of 12 additional AIA exposures. The
 [reproduction guide](REPRODUCING.md) lists the available inputs and checks.
 
 ## Abstract
@@ -28,6 +30,12 @@ of the image. In one case several parallel trails extend from a
 diagonal track. This geometry suggests a detector or readout effect.
 Charge-transfer inefficiency is one possible mechanism.
 
+A search independent of trail direction found three additional small
+cores in the five original AIA exposures. All three columns were brighter
+below the peak, including the one in the lower half. Twelve new exposures
+yielded only two qualifying cores, both smaller than five pixels. Neither
+sample establishes how often trails reverse across the midline.
+
 ## Contents
 
 1. [Introduction](#1-introduction)
@@ -40,6 +48,7 @@ Charge-transfer inefficiency is one possible mechanism.
    - [A4a / A4b — SDO/AIA 304 Å composite, 2019-06-28](#a4)
 5. [Discussion: why do the AIA hits have one-sided trails?](#5-discussion-why-do-the-aia-hits-have-one-sided-trails)
 6. [Not objects near the Sun](#6-not-objects-near-the-sun)
+7. [Testing the midline pattern in other events](#7-testing-the-midline-pattern-in-other-events)
 
 [References](#references)
 
@@ -163,7 +172,7 @@ browse figures can be regenerated with ImageMagick 7 using
 [`scripts/make_figures.sh`](scripts/make_figures.sh), the Level-0
 figure with [`scripts/euvi_level0.py`](scripts/euvi_level0.py), and the
 Level-1 figures and measurements with
-[`scripts/aia_level1.py`](scripts/aia_level1.py). The FITS files used are
+[`scripts/aia_level1.py`](scripts/aia_level1.py). The FITS files for the original cases are
 included in [`data/stereo/`](data/stereo) and [`data/aia/`](data/aia)
 (about 48 MB). With dependencies installed, the science measurements
 and figures can be regenerated offline:
@@ -490,7 +499,7 @@ The strongest geometric evidence comes from the AIA trails. They follow
 detector columns even where the bright track crosses those columns at
 an angle. Despiking also removes most of the core excess. These clues
 are related: the algorithm responds to the same sharp local contrasts
-visible in the figures. The three AIA frames contain 15,713–51,876
+visible in the figures. The three AIA case frames contain 15,713–51,876
 flagged **pixels** each [[21](#ref-21)]; the number of distinct impacts
 cannot be read directly from those counts. For EUVI, the exceptionally
 bright, compact cluster and the known effects of onboard compression
@@ -500,6 +509,106 @@ Taken literally, the features would also be implausibly large. One AIA
 pixel spans about 435 km at the Sun's distance (0.6 arcsec at 1 AU), so
 A2's browse-image trail of about 490 px would be an object roughly
 210,000 km long, about 15 % of the Sun's diameter, if it were near the Sun.
+
+## 7. Testing the midline pattern in other events
+
+The four AIA cases were chosen because they were conspicuous in browse
+images. To test whether their pattern extends to other events, we searched
+for bright cores without using trail direction. We first searched the five
+existing AIA exposures, then applied the same selection to 12 additional
+exposures. These stages cover 17 distinct AIA frames in total.
+
+### 7.1 Selection and exploratory pilot
+
+We searched the restored images for peaks of at least 5,000 DN, at least
+1,850 pixels from the image centre and 75 pixels from a quadrant edge.
+The radial cut approximates an off-limb region. A peak had to be the
+maximum in a finite 151×151 window, with ties resolved in row order.
+We required a local Level-1 median of at most 100 DN. We used the
+connected core from Section 3, rejecting cores that touched the 51×51
+boundary or had another pixel of at least 1,000 DN outside the core
+in the larger window. These cuts can exclude extended tracks.
+
+In the pilot we excluded a 201×201 square around each published peak in
+its own frame and counted the shared A4 exposure once. We measured the
+Section 5 profiles at each accepted peak. Inward contrast is the mean
+toward the horizontal midline minus the mean away from it. For the
+adjusted value we subtracted the average inward contrast measured 50
+columns to either side at the same height.
+
+| JSOC record | Quadrant | Peak DN | Core pixels | Inward DN | Adjusted DN |
+|---|---|---:|---:|---:|---:|
+| 78809615 | Upper right | 17,059 | 3 | +0.43 | +0.040 |
+| 78809629 | Upper left | 15,388 | 3 | +0.49 | +0.605 |
+| 194794212 | Lower left | 12,158 | 9 | −0.39 | −0.430 |
+
+All three columns were brighter below the peak. The lower-left candidate
+therefore points away from the midline. One control reached +0.60 DN,
+comparable to the observed contrasts. Both upper candidates came from
+the 335 Å frames flanking A2. The lower candidate came from the 304 Å
+frame. Camera and date vary with image half, so this comparison cannot
+isolate a detector effect. The [pilot measurements](images/level1/pilot.csv)
+also show that a high peak can occur in a small core.
+
+### 7.2 Feasibility study in 12 new exposures
+
+We selected four observing times in advance and matched 335, 193 and
+304 Å observations from cameras 1, 2 and 4 respectively. For each target
+we chose the nearest exposure midpoint within 60 seconds with zero
+quality flags, positive exposure and both JSOC segments. All matches
+were within 6.17 seconds. All 24 FITS data extensions passed checksum
+and data sum checks. All 286,792 listed replacements matched Level-1
+pixels. The table uses actual UTC midpoints at archive query precision.
+Bright pixels are restored pixels at or above 5,000 DN before spatial cuts.
+
+| UTC midpoint | Å | JSOC record | Spikes | Bright pixels | Cores |
+|---|---:|---:|---:|---:|---:|
+| 2013-01-05 00:00:04.07 | 335 | 76254317 | 8,564 | 0 | 0 |
+| 2013-01-04 23:59:55.84 | 193 | 76254311 | 1,239 | 11,750 | 0 |
+| 2013-01-04 23:59:56.58 | 304 | 76254312 | 7,297 | 0 | 0 |
+| 2017-03-16 05:00:02.08 | 335 | 152803482 | 39,122 | 0 | 0 |
+| 2017-03-16 05:00:05.84 | 193 | 152803483 | 9,126 | 2 | 0 |
+| 2017-03-16 04:59:54.57 | 304 | 152803477 | 39,527 | 0 | 0 |
+| 2019-05-06 10:00:02.08 | 335 | 192041658 | 2,033 | 1 | 1 |
+| 2019-05-06 09:59:53.83 | 193 | 192041652 | 716 | 1,245 | 1 |
+| 2019-05-06 09:59:54.58 | 304 | 192041653 | 2,232 | 19 | 0 |
+| 2013-08-17 15:00:04.07 | 335 | 87508463 | 87,452 | 0 | 0 |
+| 2013-08-17 14:59:55.84 | 193 | 87508457 | 13,275 | 13,773 | 0 |
+| 2013-08-17 14:59:56.57 | 304 | 87508458 | 76,209 | 107 | 0 |
+
+The radial cut excluded 26,895 of 26,897 bright pixels. The other two
+passed every remaining cut. Relaxing the isolation threshold from 1,000
+to 2,000 DN yielded the same two cores. Ten valid frames yielded none.
+
+| JSOC record | Quadrant | Peak (x, y) | Peak DN | Local median DN | Core pixels |
+|---|---|---|---:|---:|---:|
+| 192041658 | Lower right | (3710, 3624) | 5,834 | 0 | 4 |
+| 192041652 | Upper right | (2348, 162) | 5,738 | 8 | 1 |
+
+**Stopping decision.** The [study plan](STUDY.md) required at least nine
+usable frames, candidates in both halves and at least one core of 25
+pixels or more before measuring profiles. The last condition failed.
+We stopped without measuring trail direction in these 12 exposures.
+Both candidates came from 6 May 2019, in different channels.
+
+### 7.3 What the additional data establish
+
+The original four cores contained 25–79 pixels. Across the two searches,
+the five additional cores contained only 1–9 pixels. The follow-up
+therefore leaves the direction of trails from comparably large tracks
+untested. The scarcity of large cores under these cuts constrains the
+survey design. It gives no estimate of the frequency of particle hits
+or of the likelihood that a trail faces the midline.
+
+A future search could test how peak threshold affects the yield of large
+cores while holding the radial cut fixed. If the selection changes,
+the four feasibility dates should remain development data. A fresh
+sample would be needed to test the revised rule.
+
+The [record manifest](feasibility_metadata.csv), [selection counts](images/level1/feasibility_counts.csv)
+and [core measurements](images/level1/feasibility_cores.csv) document
+the new observations. The [reproduction guide](REPRODUCING.md) gives
+the commands for both searches.
 
 ## References
 
@@ -523,7 +632,7 @@ A2's browse-image trail of about 490 px would be an object roughly
 18. <span id="ref-18"></span>Wuelser, J.-P., Lemen, J. R., Tarbell, T. D., Wolfson, C. J., et al. (2004), "EUVI: the STEREO-SECCHI extreme ultraviolet imager," *Proc. SPIE* 5171, 111. <https://doi.org/10.1117/12.506877>; see also Howard, R. A., et al. (2008), "Sun Earth Connection Coronal and Heliospheric Investigation (SECCHI)," *Space Science Reviews* 136, 67–115. <https://doi.org/10.1007/s11214-008-9341-4>
 19. <span id="ref-19"></span>Townsley, L. K., Broos, P. S., Nousek, J. A., Garmire, G. P. (2002), "Modeling charge transfer inefficiency in the Chandra Advanced CCD Imaging Spectrometer," *Nuclear Instruments and Methods in Physics Research A* 486, 751–784. <https://doi.org/10.1016/S0168-9002(01)02156-8>
 20. <span id="ref-20"></span>STEREO Science Center, SECCHI Level-0 data archive, EUVI-A file `20100425_111030_n4euA.fts`. <https://stereo-ssc.nascom.nasa.gov/data/ins_data/secchi/L0/a/img/euvi/20100425/20100425_111030_n4euA.fts>
-21. <span id="ref-21"></span>Joint Science Operations Center (JSOC), Stanford University, SDO/AIA data series `aia.lev1_euv_12s`, image and spikes segments for records 78809615, 78809622 and 78809629 (335 Å, 2013-02-24), 157692406 (193 Å, 2017-06-20) and 194794212 (304 Å, 2019-06-28). Exported via <http://jsoc.stanford.edu/ajax/exportdata.html>
+21. <span id="ref-21"></span>Joint Science Operations Center (JSOC), Stanford University, SDO/AIA data series `aia.lev1_euv_12s`, image and spikes segments for records 78809615, 78809622 and 78809629 (335 Å, 2013-02-24), 157692406 (193 Å, 2017-06-20) and 194794212 (304 Å, 2019-06-28). Section 7.2 lists the 12 additional records. Exported via <http://jsoc.stanford.edu/ajax/exportdata.html>
 22. <span id="ref-22"></span>aiapy documentation, `aiapy.calibrate.respike`. <https://aiapy.readthedocs.io/en/stable/api/aiapy.calibrate.respike.html>
 23. <span id="ref-23"></span>Boyle, A. (2003), "Scientists show how to make a UFO," msnbc.com / NBC News, 24 January 2003. <https://www.nbcnews.com/id/wbna3077760>
 24. <span id="ref-24"></span>Wolchover, N. (2012), "UFO Spaceship Orbiting the Sun, or a Camera Glitch?," Life's Little Mysteries / Live Science, republished by NBC News, 26 April 2012. <https://www.nbcnews.com/news/amp/wbna47190227>

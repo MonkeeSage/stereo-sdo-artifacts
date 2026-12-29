@@ -51,8 +51,8 @@ settings, maximum, median and near-maximum pixel locations.
 The [methods](README.md#3-data) describe the selection and
 [Section 5](README.md#5-discussion-why-do-the-aia-hits-have-one-sided-trails)
 defines the profile. Crop lengths quoted from the browse images are
-approximate visual estimates. The original PDF is a v1 snapshot and
-is outside the verification workflow.
+approximate visual estimates. The original PDF is a v1 snapshot. The v2 PDF includes Section 7.
+The case verifier does not check either PDF.
 
 ## Input coverage
 
@@ -81,3 +81,21 @@ The A4 composite contains colour information but the separate 211 and
 171 Å science frames are absent. The bundled files also cannot establish
 the precise browse pipeline or the detector register orientation.
 Those questions remain open in this draft.
+
+## Section 7 follow-up
+
+The pilot uses the original five AIA pairs. For the additional study,
+place the 12 pairs in [the manifest](feasibility_metadata.csv) under
+`data/aia/feasibility/` using the original naming pattern. Each record
+needs `aia.lev1_euv_12s.RECORD.image_lev1.fits` and
+`aia.lev1_euv_12s.RECORD.spikes.fits`. These are separate inputs from
+the original five pairs. Run the following from the repository root.
+
+```sh
+.venv/bin/python -I -B scripts/trail_pilot.py | diff - images/level1/pilot.csv
+.venv/bin/python -I -B scripts/feasibility.py
+```
+
+The second command rewrites the counts and cores CSVs under images/level1.
+The expected result is PAUSE. No new profiles are generated. See the
+[pilot](PILOT.md), [protocol](STUDY.md) and [feasibility results](FEASIBILITY.md).

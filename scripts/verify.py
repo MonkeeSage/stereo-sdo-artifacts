@@ -29,6 +29,9 @@ def check_methods(aia):
 
 def check_figures(work, folder, count):
     expected = sorted((Path("images") / folder).glob("*.*"))
+    if folder == "level1":
+        followup = {"pilot.csv", "feasibility_counts.csv", "feasibility_cores.csv"}
+        expected = [path for path in expected if path.name not in followup]
     assert len(expected) == count
     for path in expected:
         if path.suffix == ".csv":
