@@ -13,7 +13,7 @@ import numpy as np
 from astropy.io import fits
 from PIL import Image
 
-KEYS = ["DATE-OBS", "EXPTIME", "WAVELNTH", "COSMICS", "COMPFACT",
+KEYS = ["DATE-OBS", "EXPTIME", "WAVELNTH", "COSMICS", "N_IMAGES", "COMPFACT",
         "IP_PROG0", "IP_PROG1", "IP_PROG2", "IP_PROG3", "BIASMEAN", "CROTA"]
 SEARCH = (1900, 1100, 2048, 1300)   # x0, y0, x1, y1 in top-down raw pixels
 HALF = 37                           # 75x75 cutout
@@ -33,7 +33,7 @@ def main(path, outdir):
     y, x = np.unravel_index(np.argmax(region), region.shape)
     y, x = y + y0, x + x0
     print(f"\nframe max {img.max():.0f} DN, median {np.median(img):.0f} DN")
-    print(f"hit peak at raw top-down (x={x}, y={y}): {img[y, x]:.0f} DN")
+    print(f"hit peak at Level-0 top-down (x={x}, y={y}): {img[y, x]:.0f} DN")
     sat = np.argwhere(img >= img.max() - 10)
     print(f"pixels within 10 DN of frame max: {len(sat)} at "
           + ", ".join(f"({c},{r})" for r, c in sat))

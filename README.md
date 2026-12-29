@@ -2,7 +2,11 @@
 
 **Author:** MonkeeSage
 
-**Date:** 2026-11-09
+**Version 2 draft** · 2026-12-29 · First version: 2026-11-09
+
+The [PDF](stereo-sdo-artifacts.pdf) is the first version. This draft revises
+the AIA measurements and the interpretation of the trails. The
+[reproduction guide](REPRODUCING.md) lists the available inputs and checks.
 
 ## Abstract
 
@@ -11,19 +15,18 @@ extreme-ultraviolet (EUV) browse images of the Sun: one from the STEREO-A
 EUVI 195 Å telescope (2010) and three from SDO/AIA (335 Å in 2013, 193 Å in
 2017, and a 304/211/171 Å composite in 2019). We compare each feature with the
 artifact taxonomy published by the STEREO Science Center (SSC) [[1](#ref-1)], check
-whether it persists in neighbouring frames, and examine its morphology at
+the available neighbouring frames, and examine its morphology at
 the pixel level. We then check each feature against the underlying science
 data: the EUVI Level-0 frame, and the AIA Level-1 frames together with the
 "spikes" files that record what the ground despiking removed. All five are
-classified as **energetic-particle hits ("cosmic rays") on the CCD
-detector**. The particle-hit pixels reach about 12,000–17,000 DN. The AIA
-despiking removed 96–99 % of each hit's excess signal but left a faint
-column trail, which is what appears in the browse images. The four AIA
-trails run along detector columns, one-sided and away from the nearest
-horizontal edge of the image. One hit's trails start separately from each
-bright pixel of its track. This indicates charge spreading along columns
-inside the detector rather than the particle's own path. We discuss
-charge-transfer trailing as the most likely, but unconfirmed, mechanism.
+best explained by **energetic-particle hits on the CCDs**. Peak values
+range from 11,874 to 17,051 digital numbers (DN). In the four AIA cases,
+despiking removed about 96–99 % of the excess signal in the connected
+bright cores. Faint trails remain in the Level-1 images. In each case,
+the peak column is brighter on the side facing the horizontal midline
+of the image. In one case several parallel trails extend from a
+diagonal track. This geometry suggests a detector or readout effect.
+Charge-transfer inefficiency is one possible mechanism.
 
 ## Contents
 
@@ -56,34 +59,28 @@ read out through four corner amplifiers [[12](#ref-12)–[14](#ref-14)].
 Energetic particles, including solar energetic particles and galactic cosmic
 rays, deposit charge as they pass through a detector. They usually affect a
 single pixel, but at shallow angles of incidence they leave streaks over many
-pixels [[5](#ref-5), [15](#ref-15)]. AIA records thousands of such hits per frame: a mean of
-about 6,800 on 2017-02-28, peaking at about 27,000 [[15](#ref-15)]. Level-1 AIA data
-are despiked on the ground with a neighbour-comparison algorithm, which is
-tuned for single-pixel events [[15](#ref-15)].
+pixels [[5](#ref-5), [15](#ref-15)]. Level-1 AIA data are despiked on the
+ground with a neighbour-comparison algorithm. One particle can affect many
+pixels, and genuine compact solar brightenings can also trigger the
+algorithm [[15](#ref-15)]. A spike flag records a processing decision;
+the physical interpretation also depends on location, geometry and timing.
 
 ## 2. Summary
 
 | ID | Image | Classification | Confidence |
 |----|-------|----------------|------------|
-| A1 | EUVI 195 Å, 2010-04-25 | Cosmic ray / particle hit (compression-distorted) | 90–97 % |
-| A2 | AIA 335 Å, 2013-02-24 | Particle hit with column trail | 92–98 % |
-| A3 | AIA 193 Å, 2017-06-20 | Particle hit with column trail | 92–98 % |
-| A4a | AIA 304 Å composite, 2019-06-28 (upper left) | Particle hit with column trail | 92–98 % |
-| A4b | AIA 304 Å composite, 2019-06-28 (lower left) | Particle hit with column trail | 92–98 % |
+| A1 | EUVI 195 Å, 2010-04-25 | Particle hit; compression may affect shape | High |
+| A2 | AIA 335 Å, 2013-02-24 | Particle hit with column trail | Very high |
+| A3 | AIA 193 Å, 2017-06-20 | Particle hit with column trail | Very high |
+| A4a | AIA 304 Å composite, 2019-06-28 (upper left) | Particle hit with column trail | Very high |
+| A4b | AIA 304 Å composite, 2019-06-28 (lower left) | Particle hit with column trail | Very high |
 
-Secondary finding (Section 5): the AIA trails are charge spread along
-detector columns from the hit's brightest pixels, not part of the
-particle's path (80–92 %). The specific mechanism, charge-transfer
-trailing, is less certain (45–65 %).
-
-**On the confidence intervals:** they are subjective credence ranges
-based on the evidence in Sections 4 and 5, not statistical intervals from
-repeated measurement. The lower bound reflects how well the evidence
-supports the classification against the alternatives considered. The upper
-bound reflects what is still unknown. All five features have now been
-checked in the science data, not only the browse images. The remaining
-uncertainty is mostly that no single exposure can rule out every rare
-alternative.
+Confidence describes our qualitative assessment of the particle identification.
+For A1, the available science image already contains lossy compression.
+For AIA, we can also reconstruct the bright cores and compare them with
+the residual trails. A2 has the strongest timing evidence. We have high
+confidence in a detector-related origin for the trails; the particular
+mechanism remains tentative (Section 5).
 
 ## 3. Data
 
@@ -95,7 +92,10 @@ alternative.
 | A4a | SDO/AIA 304 Å (red channel of 304/211/171 composite) | 2019-06-28 13:46:29 | 4096² | head (148, 778) |
 | A4b | SDO/AIA 304 Å (red channel of 304/211/171 composite) | 2019-06-28 13:46:29 | 4096² | head (58, 3665) |
 
-Pixel coordinates are measured from the top-left corner of the browse JPEG.
+Coordinates are zero-based from the top-left corner. The table uses
+browse JPEG positions. A2 and A3 use the whole second of `T_OBS`
+(exposure midpoint); A4 uses `DATE-OBS` (exposure start) for the 304 Å
+component. The composite filename time is not its 304 Å exposure time.
 The EUVI filename contains `n4euA`, where the "4" marks a full-resolution
 science image, not a beacon image [[2](#ref-2)], so beacon compression artifacts do
 not apply.
@@ -103,13 +103,13 @@ not apply.
 **Method.**
 1. Each feature was located in the full-resolution JPEG.
 2. Its morphology was examined in nearest-neighbour enlargements.
-3. Its direction and asymmetry were measured from column profiles.
-4. Persistence was tested by comparing the same pixel region in the
-   previous and next browse frames:
+3. The original study compared the same pixel region in the following
+   browse frames. These comparisons are retained as reported observations;
+   the neighbouring JPEGs are missing from this archive:
    - EUVI: 11:05:30 and 11:13:00
    - AIA 193: 12:41:17 and 13:09:41
    - AIA composite: 13:46:11 and 14:13:59 (filename times)
-5. Each feature was then examined in the science data for the same
+4. Each feature was then examined in the science data for the same
    exposure (Level-0 for EUVI, Level-1 plus spikes for AIA), as described
    below.
 
@@ -119,7 +119,7 @@ browse frames (22:47:16 and 23:17:28). A2's persistence was instead tested
 with the Level-1 frames taken 12 s before and after.
 
 For A1, the browse JPEG was also compared with the Level-0 FITS file for
-the same exposure, which holds the unprocessed detector values and the
+the same exposure, which holds the onboard-processed image and the
 on-board processing history in its header [[20](#ref-20)]. Level-0 FITS
 files are 2048×2048 unsigned 16-bit images stored bottom row first; the
 coordinates quoted below are flipped to top-down for comparison with the
@@ -127,36 +127,57 @@ browse image.
 
 For the AIA artifacts, the Level-1 image and spikes file for each exposure
 were exported from the JSOC `aia.lev1_euv_12s` series [[21](#ref-21)]. The
-header times match the browse images exactly. For A2 the 335 Å frames 12 s
+exposure times identify the corresponding observations. For A2 the 335 Å frames 12 s
 before and after were exported too. Level-1 AIA images are despiked: pixels
 judged to be particle hits are replaced with a value estimated from their
 neighbours [[15](#ref-15)]. The companion spikes file is a 3×N array giving
 each replaced pixel's flat index into the image, its original value, and
 its replacement [[15](#ref-15), [22](#ref-22)]. We confirmed that the
 replacement values match the Level-1 image at every listed index. Putting
-the original values back ("respiking") recovers the hit as the detector
-recorded it. Level-1 coordinates below are also top-down. They differ by a
-few tens of pixels from the browse coordinates, because the browse images
-are re-centred on the Sun.
+the original values back ("respiking") reconstructs the image immediately
+before despiking. Other calibration and onboard processing remain in place.
+We locate each core at the brightest restored pixel in a 120×120 search
+window around its approximate browse position, clipped at the image edge.
+We check the correspondence visually; these offsets are approximate
+registrations between images.
+
+**AIA core measurements.** We estimate the background from the median
+Level-1 value in a 51×51 box centred on the restored peak. Starting at
+the peak, we include restored pixels more than 100 DN above background
+that touch the growing region along an edge or corner. This excludes
+disconnected spikes in the crop. A connected core can include the base
+of a trail and omit detached fragments. Its size is an operational
+measurement, not a count of all pixels traversed by a particle.
+
+On that same set of pixels in both images we subtract the background,
+set negative differences to zero and sum the excess. The fraction removed
+is one minus the Level-1 sum divided by the restored sum. We repeat the
+selection at 50 and 200 DN to assess threshold sensitivity. These choices
+were made after inspecting the cases. Section 5 describes a separate
+measurement of the fainter residual trails.
 
 Crops are square regions upscaled to 600×600 px with nearest-neighbour
 sampling, so the original pixels are preserved without interpolation. A2
 is shown at native 1:1 scale because its trail is about 490 px long. The
-browse figures can be regenerated with
+browse figures can be regenerated with ImageMagick 7 using
 [`scripts/make_figures.sh`](scripts/make_figures.sh), the Level-0
 figure with [`scripts/euvi_level0.py`](scripts/euvi_level0.py), and the
 Level-1 figures and measurements with
 [`scripts/aia_level1.py`](scripts/aia_level1.py). The FITS files used are
 included in [`data/stereo/`](data/stereo) and [`data/aia/`](data/aia)
-(about 48 MB), so the results can be reproduced without downloading them
-again:
+(about 48 MB). With dependencies installed, the science measurements
+and figures can be regenerated offline:
 
 ```sh
-python3 -m venv .venv && .venv/bin/pip install astropy numpy pillow
 ./scripts/make_figures.sh
 .venv/bin/python -I scripts/euvi_level0.py data/stereo/20100425_111030_n4euA.fts images/level0
 .venv/bin/python -I scripts/aia_level1.py data/aia images/level1
 ```
+
+See the [setup and verification instructions](REPRODUCING.md),
+[per-pixel core masks](images/level1/core_pixels.csv),
+[threshold checks](images/level1/measurements.csv) and
+[column profiles](images/level1/profiles.csv).
 
 ## 4. Results
 
@@ -172,31 +193,30 @@ Location overview: [annotated](images/annotated/20100425_111030_n4euA_195_annota
 Source: <https://stereo-ssc.nascom.nasa.gov/browse//2010/04/25/ahead/euvi/195/2048/20100425_111030_n4euA_195.jpg>
 
 **Observations.**
-- **Shape:** a cluster, about 25 px across, of very sharp, saturated
-  (255) line segments a few pixels long, set at different angles in a
+- **Shape:** a cluster, about 25 px across, of very sharp line segments
+  reaching the JPEG display limit (255), set at different angles in a
   roughly star-like pattern.
 - **Location:** in the faint outer corona near the right edge of the
   field, far from any bright solar structure.
 - **Sharpness:** much sharper than anything solar nearby. The
   surrounding background shows the blocky texture of wavelet compression.
-- **Persistence:** **absent** from the frames 5 minutes before and
+- **Persistence:** reported absent from the frames 5 minutes before and
   2.5 minutes after.
 
 [![A1 Level-0 cutout](images/level0/A1_euvi195_level0.png)](images/level0/A1_euvi195_level0.png)
 
-*Level-0 data for the same exposure: 75×75 px region at raw (1957, 1145),
+*Level-0 data for the same exposure: 75×75 px region at (1957, 1145),
 log-stretched after subtracting the CCD bias, shown at 8×.*
 Source: <https://stereo-ssc.nascom.nasa.gov/data/ins_data/secchi/L0/a/img/euvi/20100425/20100425_111030_n4euA.fts>
 
 **Level-0 data.**
-- **Same shape before ground processing:** the raw frame shows the same
-  multi-armed pattern, in the same orientation, at raw (1994, 1182). The
-  distortion is therefore already present in the data sent down from the
-  spacecraft.
+- **Shape in Level-0:** the science frame shows the same
+  multi-armed pattern at (1994, 1182). The structure therefore predates
+  the creation of the browse JPEG.
 - **Brightest pixels in the frame:** the hit peaks at 16,382 DN, the
   maximum value in the whole image and higher than any pixel on the solar
   disk. The frame median is 758 DN. All three pixels within 10 DN of
-  that maximum lie in this hit, on raw row 1182.
+  that maximum lie in this hit, on Level-0 row 1182.
 - **No on-board cosmic-ray removal:** the header records `COSMICS = 0`
   and `N_IMAGES = 1`. This was a single 8 s exposure that was not
   cosmic-ray scrubbed.
@@ -221,17 +241,12 @@ Source: <https://stereo-ssc.nascom.nasa.gov/data/ins_data/secchi/L0/a/img/euvi/2
 - **Compression:** almost all EUVI images are compressed on board with
   the ICER wavelet compressor [[16](#ref-16)]. A 2010 status report lists
   ICER3 as the usual 195 Å setting [[17](#ref-17)], but this frame's
-  header shows the more aggressive ICER5 [[20](#ref-20)]. Lossy wavelet
-  compression at this level is the most likely cause of both the armed,
-  cross-like structure around the very bright hit and the blocky texture
-  of the surrounding background.
-- **Smoothing:** the browse-image smoothing that the SSC removed in July
-  2011 [[5](#ref-5)] does not apply here, because EUVI's 2048² browse images are at
-  native detector resolution [[18](#ref-18)].
+  header shows ICER5 [[20](#ref-20)]. Compression could contribute to
+  the arms and the blocky background. The uncompressed exposure is
+  unavailable, so we cannot isolate its contribution to the shape.
 
-**Classification:** Cosmic ray / energetic-particle hit, morphology
-distorted by on-board compression.
-**Confidence: 90–97 %.** The feature appears in one frame only, has
+**Classification:** Energetic-particle hit. The feature appears in
+only one of the three sampled browse frames, has
 detector-scale sharpness, and matches SSC examples. The Level-0 data
 shows that it holds the brightest pixels of the frame, in an exposure that
 had no on-board cosmic-ray removal and heavy ICER5 compression. The
@@ -252,11 +267,9 @@ Location overview: [annotated](images/annotated/20130224_230140_4096_0335_annota
 Source: <https://web.archive.org/web/20250124020907if_/https://sdo.gsfc.nasa.gov/assets/img/browse/2013/02/24/20130224_230140_4096_0335.jpg>
 
 **Observations.**
-- **Head:** a short, hooked, saturated head about 15 px long.
+- **Head:** a short, bright hooked head about 15 px long.
 - **Trail:** a faint trail 1–2 px wide running straight down a single
   column for about 490 px (y ≈ 910 → 1400).
-- **Asymmetry:** within 50 px of the head, the signal below it is about
-  4× the signal above it.
 - **Location:** off-limb, in the dim corona.
 
 [![A2 Level-1 vs respiked](images/level1/A2_level1_vs_respiked.png)](images/level1/A2_level1_vs_respiked.png)
@@ -271,37 +284,24 @@ Data: JSOC `aia.lev1_euv_12s`, T_OBS 2013-02-24T23:01:40.078 [[21](#ref-21)]
 **Level-1 and spikes data.**
 - **The hit:** respiking shows an L-shaped track about 20 px long, with
   its head at Level-1 (3967, 915). Its brightest pixel originally held
-  16,857 DN, at the ceiling of values found in the spikes files
-  (≈16,000–17,800 DN). The coronal background here is about 2 DN.
-- **Despiking:** 920 of the 930 pixels in the hit were flagged as spikes,
-  removing 97 % of its excess signal. Even so, the brightest pixel left in
-  the *entire* despiked frame (9,868 DN) is an unflagged pixel of this hit.
-- **Trail:** in the respiked data the column below the head averages
-  471 DN over the first 50 px, against 2 DN above it. Its brightness falls
-  to half within about 14 px, leaving a faint tail. Despiking cut the near
-  part of the trail to about 14 DN, and that residue is the streak seen in
-  the browse image.
-- **Persistence (12 s cadence):** in the frames 12 s before and after,
-  no pixel within 20 px of the head exceeds 207 DN and 454 DN
-  respectively. Those values are typical of ordinary single-pixel spikes.
-  The whole-frame maxima of those frames are only 635 DN and 595 DN.
+  16,857 DN against a local median of 1 DN.
+- **Despiking:** 75 of 79 core pixels were flagged, removing 96.22 % of
+  the core excess. The restored peak position now holds 4 DN. Another
+  pixel in the track remains the brightest in the Level-1 frame (9,868 DN).
+- **Persistence (12 s cadence):** in a 40×40 box around the same position,
+  the restored maxima 12 s before and after are 207 and 454 DN.
+  The corresponding whole-frame maxima **after despiking** are 635
+  and 595 DN.
 
 **Discussion.**
 - **Head:** the hooked track is typical of a particle crossing the
   detector at a shallow angle [[5](#ref-5), [15](#ref-15)].
-- **Comet:** ruled out. The feature is absent 12 s before and after, which
-  no comet could do, and its tail points along a detector column rather
-  than away from the Sun.
-- **Persistent defect:** ruled out by the 12 s neighbours.
-- **Saturation bleeding from a bright source:** ruled out. There is no
-  solar source here; the bright pixels are the particle track itself. See
-  Section 5 for the trail.
+- The sharp bend, column alignment and absence of a comparable feature
+  in the adjacent exposures strongly disfavor a comet or persistent
+  defect. No bright solar source is evident at this position. Overflow
+  from the hit itself remains a candidate contributor to the trail.
 
 **Classification:** Energetic-particle hit with a column-direction trail.
-**Confidence: 92–98 %.** The hit appears in one 2.9 s exposure only,
-contains the brightest pixels of the frame, and was almost entirely
-flagged by the AIA despiking algorithm, which was designed to find
-particle hits.
 
 <span id="a3"></span>
 
@@ -317,11 +317,9 @@ Source: <https://sdo.gsfc.nasa.gov/assets/img/browse/2017/06/20/20170620_125617_
 **Observations.**
 - **Head:** an irregular, multi-pixel head about 14 px wide.
 - **Trail:** a trail about 35 px long running straight down the column.
-- **Asymmetry:** within 50 px, the signal below the head is about 26×
-  the signal above it.
-- **Location:** in the empty sky beyond the corona, near the left edge
+- **Location:** in a faint off-limb region near the left edge
   of the image.
-- **Persistence:** **absent** from the frames 15 minutes before and
+- **Persistence:** reported absent from the frames 15 minutes before and
   13 minutes after.
 
 [![A3 Level-1 vs respiked](images/level1/A3_level1_vs_respiked.png)](images/level1/A3_level1_vs_respiked.png)
@@ -333,17 +331,12 @@ Data: JSOC `aia.lev1_euv_12s`, T_OBS 2017-06-20T12:56:17.843 [[21](#ref-21)]
 **Level-1 and spikes data.**
 - **The hit:** respiking shows a single very bright point at Level-1
   (30, 1264), surrounded by a small splash of fainter pixels. The point
-  originally held 17,051 DN, at the spikes-file ceiling. The local
-  background is about 23 DN.
-- **Despiking:** 73 of the 111 hit pixels were flagged, removing 96 % of
-  the excess signal. The head was cut to 441 DN.
-- **Trail:** the trail survives despiking almost unchanged: about 27 DN
-  respiked and 24 DN despiked, averaged over the first 50 px below the
-  head, against 3 DN above it. Its brightness falls to half within about
-  18 px and to 10 % by about 66 px.
+  originally held 17,051 DN against a local median of 20 DN.
+- **Despiking:** 41 of 62 core pixels were flagged, removing 96.98 % of
+  the core excess. The peak position retained 441 DN. The downward
+  trail is visible in both panels.
 
 **Classification:** Energetic-particle hit with a column-direction trail.
-**Confidence: 92–98 %.**
 
 <span id="a4"></span>
 
@@ -363,16 +356,14 @@ Source: <https://sdo.gsfc.nasa.gov/assets/img/browse/2019/06/28/20190628_140035_
 
 **Observations.**
 - **A4a:** a head at (148, 778) with a trail about 110 px long running
-  *down* the column. Within 50 px, the signal below the head is about
-  100× the signal above it.
+  *down* the column.
 - **A4b:** a head at (58, 3665) with a trail about 35 px long running
-  *up* the column. Within 50 px, the signal above the head is about 13×
-  the signal below it.
-- **Channel:** both features are purely red. They appear only in the
-  304 Å channel, which the image label shows was exposed 8 s after the
+  *up* the column.
+- **Channel:** both features appear red in the composite. The
+  304 Å channel was exposed 8 s after the
   211 Å and 171 Å exposures (13:46:29 vs 13:46:21).
-- **Persistence:** both are **absent** from the frames about 14 minutes
-  before and after.
+- **Persistence:** neither was reported in the two comparison composites.
+  The filename spacing alone does not establish the 304 Å cadence.
 
 [![A4a Level-1 vs respiked](images/level1/A4a_level1_vs_respiked.png)](images/level1/A4a_level1_vs_respiked.png)
 
@@ -389,104 +380,90 @@ the time printed on the browse image [[21](#ref-21)]
 **Level-1 and spikes data.**
 - **A4a:** respiking shows a straight diagonal track about 15 px long,
   with its head at Level-1 (166, 816) and a peak of 11,874 DN. Despiking
-  removed 99 % of its excess signal. What remains (890 DN) is still the
-  brightest pixel in the entire despiked 304 Å frame. **Several parallel
-  trails** run down the columns, each starting from a different bright
-  pixel along the track. Over the first 50 px below the head they average
-  914 DN respiked and 22 DN despiked.
+  flagged 49 of 54 core pixels and removed 99.26 % of the core excess.
+  The peak position retained 38 DN. **Several parallel trails** run
+  down the columns from different positions along the diagonal track.
 - **A4b:** respiking shows a bright compact blob at Level-1 (83, 3705),
   peaking at 16,069 DN, with a spray of fainter flagged pixels below and
-  to its left. Despiking removed 99 % of its excess signal. Its trail runs
-  *up* the column and is fainter: about 4 DN above the head versus 1 DN
-  below it, over 50 px. Its brightness falls to half within about 21 px.
+  to its left. Despiking flagged 22 of 25 core pixels and removed 99.26 %
+  of the core excess. The peak position retained 67 DN. Its trail runs
+  *up* the column and is the faintest of the four (Section 5).
 
 **Discussion.**
-- **Rules out a real source:** a real off-limb source would appear in
-  the overlapping coronal channels as well. A feature that appears in
-  only one channel and only one frame is characteristic of a hit on one
-  camera during one exposure.
-- **Confirmed in the science data:** both features are particle-hit
-  pixels at thousands of DN on a background near 0 DN. The despiking
-  algorithm flagged both as spikes.
+The 304 Å science frame establishes that both structures predate the
+colour composite. The other channels sample different plasma temperatures
+and exposure times, and their FITS data are absent here. Colour alone
+cannot exclude a solar source. The stronger evidence is the sharp
+structure on a background near 0 DN and the opposing column trails
+in the same exposure.
 
 **Classification (both):** Energetic-particle hits with column-direction trails.
-**Confidence: 92–98 %.**
 
 ## 5. Discussion: why do the AIA hits have one-sided trails?
 
-Ordinary particle tracks point in random directions. All four AIA features
-instead have a trail **along the column (vertical) axis**, and in each
-case the trail points **toward the horizontal mid-line of the image**:
+In A4a the restored track runs diagonally for about 15 pixels. Several
+vertical trails extend from different points along it. A single straight
+particle path cannot readily explain both orientations. The four cases
+also share a directional pattern: **the brighter side of the peak column
+faces the horizontal midline of the image**.
 
-| ID | Head y (px) | Image half | Trail direction |
-|----|-------------|------------|-----------------|
-| A2 | 910 | top | down |
-| A3 | 1265 | top | down |
-| A4a | 778 | top | down |
-| A4b | 3665 | bottom | up |
+**Measurement.** We measure the residual signal in the distributed
+Level-1 image, holding the column fixed at the restored peak x. We skip
+the central 51 rows to avoid the bright track. For each row 26–75 pixels
+above and below the peak, we subtract the median of 22 reference pixels
+in the same row, 10–20 columns to either side. We average the 50 signed
+differences on each side. A small negative value means that the column
+was slightly fainter than its local reference. This samples one column
+even where several trails are visible.
 
-If all four trail directions were independent and random, a pattern this
-consistent would be unlikely. The Level-1 data adds three further
-observations:
+| ID | Restored peak y | Above (DN) | Below (DN) | Brighter side |
+|----|---------------:|-----------:|-----------:|---------------|
+| A2 | 915 | 0.31 | 7.29 | Down |
+| A3 | 1264 | −0.01 | 13.54 | Down |
+| A4a | 816 | −0.19 | 14.01 | Down |
+| A4b | 3705 | 1.85 | 0.07 | Up |
 
-1. **The trails are not part of the particle's path.** In A4a the track
-   itself is a ~15 px diagonal, yet several separate trails run straight
-   down the columns, one from each bright pixel along it (see the A4a
-   figure). A particle crossing the detector leaves one track in one
-   direction. Column-aligned trails starting at each bright pixel point
-   instead to charge from those pixels spreading along the columns inside
-   the detector.
-2. **The trails start at the brightest pixels.** Three of the four heads
-   (A2, A3 and A4b) reached 16,000–17,000 DN, the highest values recorded
-   anywhere in the spikes files. That is consistent with saturated pixels.
-3. **Each trail is bright near the head and fades quickly.** In the
-   respiked data each trail falls to half its brightness within 10–21 px
-   of the head, then continues as a faint tail. In the despiked data the
-   bright near part is largely removed, but the faint tail survives
-   because the despiking algorithm compares each pixel with its eight
-   neighbours [[15](#ref-15)], and a smooth trail does not stand out from
-   them. This explains why A2's trail looks about 490 px long in the
-   browse image while most of its signal lies in the first 20 px.
+The [profiles](images/level1/profiles.csv) show that the brighter side
+remains the same in each successive ten-row bin for each case. A4b has
+the smallest contrast and is the only lower-half example. These are
+four conspicuous features selected from three exposures, two from the
+same frame. We cannot estimate the frequency of this pattern or assign
+it a chance probability from this sample.
 
-**What the browse images are made from.** For the 2017 and 2019 images,
-at most 6 % of the isolated single-pixel spikes near each artifact are
-visible in the browse JPEG, against a chance baseline of 0 %. Those browse
-images were therefore made from despiked Level-1 data, and what they show
-of each artifact is the residue that despiking left. The 2013 browse image
-shows 37 % of nearby spikes, against a chance baseline of 18 %. It
-therefore appears to have been made from data that was not despiked, or
-not fully.
+The fraction of core excess removed is less sensitive to threshold than the pixel
+counts. For example, A3's connected region shrinks from 79 to 25 pixels
+as the threshold rises from 50 to 200 DN, while the fraction removed
+changes from 96.53 % to 98.12 %. These fractions describe the selected
+bright cores only. The column profiles exclude those cores, so we do
+not infer a decay length from the transition between track and trail.
 
-**Mechanism.** Two detector effects spread charge along columns:
+**Browse processing.** The Level-1 images demonstrate that the trails
+can survive despiking. Similar structures in the JPEGs do not establish
+which processing steps produced each browse image. Display scaling,
+registration, resampling and compression can all change the visibility
+of faint pixels. The processing history, including that of the archived
+2013 image, remains unresolved. Browse lengths in Section 4 are visual
+estimates, with no common detection threshold.
+
+**Mechanism.** Two possible contributors are:
 - **Saturation bleeding** [[11](#ref-11)]: charge overflowing a full
   pixel spills into its column neighbours. It is usually described as
   extending both ways along the column.
-- **Charge-transfer inefficiency (CTE) trailing**: radiation-damage traps
+- **Charge-transfer inefficiency (CTI)**: radiation-damage traps
   capture part of a bright charge packet during readout and release it
-  later into pixels farther from the readout register [[19](#ref-19)].
+  later into pixels farther from the readout register. Reference
+  [[19](#ref-19)] describes this mechanism in a different CCD instrument.
 
 The AIA CCD is split into four 2048×2048 quadrants, each read out through
 its own corner amplifier [[14](#ref-14)]. If the parallel transfer runs
 toward the top edge in the upper half and toward the bottom edge in the
 lower half, then every trail here lies on the side *away from* its readout
-register. That is the CTE signature, and a one-sided pattern like this is
-hard to explain by bleeding alone. A CTE tail also has the observed shape:
-bright just behind the source, then a long faint tail.
-
-The CTE explanation remains unconfirmed because we have not verified
-that the Level-1 orientation (which matches the browse orientation to
-within a few tens of pixels) matches the readout direction of each AIA
-camera. Level-1 processing does not resample the image relative to
-Level-0 [[15](#ref-15), [22](#ref-22)], but we found no source documenting how Level-0
-rows map to the CCD's readout registers.
-
-**Confidence that the trails are charge spread along detector columns
-from the hit's brightest pixels, rather than part of the particle tracks:
-80–92 %.** **Confidence that the specific mechanism is CTE trailing:
-45–65 %.** Neither changes the primary classification of any feature.
-
-The EUVI hit (A1) shows no such trail. Its distortion is better explained
-by on-board ICER compression [[5](#ref-5), [16](#ref-16), [20](#ref-20)].
+register, consistent with delayed release. We have not verified the
+mapping from Level-1 rows to the parallel registers for each camera.
+High values in DN alone also do not establish full-well saturation.
+The observations support a detector or readout effect, but they do not
+distinguish CTI from asymmetric overflow or other readout effects.
+No comparable trail is apparent in the compressed EUVI cutout.
 
 ## 6. Not objects near the Sun
 
@@ -503,32 +480,21 @@ geometric "object" in STEREO HI2-B data in December 2011 turned out to be
 an internal reflection of Venus [[25](#ref-25)], and corrupted images can
 superimpose data from different telescopes [[10](#ref-10)].
 
-Five independent lines of evidence show that the features studied here
-are energetic-particle hits rather than objects in space:
+Several complementary observations favor particle hits. The sharp,
+bright structures occur in faint off-limb regions. A2 disappears in
+both adjacent exposures, whereas a slowly moving object would ordinarily
+persist nearby. For the others, the reported browse comparisons leave
+gaps in which a short-lived event could have occurred.
 
-1. **They exist for a single exposure.** A2 is absent from the frames
-   12 s before and after; the others are absent minutes before and after.
-   A real object moves continuously and appears in consecutive frames, as
-   comets do in SOHO and STEREO images [[3](#ref-3), [23](#ref-23)].
-   A particle hit lasts only for the exposure in which it strikes.
-2. **They are sharper than the telescope can image.** Anything in the sky
-   is seen through the telescope optics, which blur a point to about
-   1.5 arcsec, roughly 2.5 AIA pixels [[12](#ref-12)]. In A2, A4a and
-   A4b the brightness falls from 11,900–16,900 DN to under 210 DN between
-   one pixel and the next. Only charge deposited directly in the detector
-   can have edges that sharp.
-3. **They follow the detector, not the sky.** All four AIA trails run
-   exactly along detector columns, and in A4a several trails start
-   separately from each bright pixel (Section 5). A physical object would
-   have no reason to line up with the pixel grid.
-4. **They appear in one camera only.** The A4 features are in the 304 Å
-   exposure but not in the 211 Å and 171 Å exposures taken 8 s earlier
-   with an overlapping field of view.
-5. **They are what particle hits look like, and they are common.** The
-   AIA despiking algorithm, built to recognise particle hits, flagged 96–99 %
-   of the signal in each feature. The same frames each contain between
-   15,713 and 51,876 flagged spikes [[21](#ref-21)], so a few large ones
-   in any image are expected.
+The strongest geometric evidence comes from the AIA trails. They follow
+detector columns even where the bright track crosses those columns at
+an angle. Despiking also removes most of the core excess. These clues
+are related: the algorithm responds to the same sharp local contrasts
+visible in the figures. The three AIA frames contain 15,713–51,876
+flagged **pixels** each [[21](#ref-21)]; the number of distinct impacts
+cannot be read directly from those counts. For EUVI, the exceptionally
+bright, compact cluster and the known effects of onboard compression
+support the identification, with greater uncertainty about its shape.
 
 Taken literally, the features would also be implausibly large. One AIA
 pixel spans about 435 km at the Sun's distance (0.6 arcsec at 1 AU), so
